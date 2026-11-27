@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-/* ---------- THEME: change these to restyle everything ---------- */
+
 :root{
   --bg:#242446b2; --surface:#23233dd8; --line:#1010479a;
   --text:#f4f4f5; --muted:#9a9aa3; --accent:#fff; --on-accent:#111;
@@ -29,7 +29,6 @@ a{color:inherit;text-decoration:none}
 .container{max-width:68rem;margin:0 auto;padding:0 1.25rem;width:100%}
 .mono{font-family:var(--mono)}
 
-/* bars */
 .bar{background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);color:var(--muted);font-size:.9rem}
 .bar-inner{padding:1rem 2rem;display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;justify-content:space-between;align-items:center}
 .bar nav{display:flex;gap:1.5rem;flex-wrap:wrap}
@@ -38,7 +37,6 @@ header.bar{position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line)}
 header .brand{color:var(--text);font-weight:600}
 footer.bar{border-top:1px solid var(--line);background:var(--surface)}
 
-/* hero */
 .hero{text-align:center;padding:5rem 0 3rem;display:flex;flex-direction:column;align-items:center;gap:1.25rem}
 .badge{display:inline-flex;align-items:center;gap:.6rem;padding:.4rem .9rem;border-radius:2rem;background:var(--surface);border:1px solid var(--line);font:500 .8rem var(--mono)}
 .d{width:.6rem;height:.6rem;border-radius:50%;background:var(--accent);display:inline-block}
@@ -51,7 +49,6 @@ footer.bar{border-top:1px solid var(--line);background:var(--surface)}
 .btn.primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
 .btn.sm{padding:.3rem .7rem;font:500 .8rem var(--mono);border-radius:.4rem;background:var(--bg)}
 
-/* live discord card */
 .live{margin-top:1rem;display:flex;gap:.9rem;align-items:center;text-align:left;padding:.8rem 1.1rem;border-radius:1rem;background:var(--surface);border:1px solid var(--line);max-width:100%}
 .av{position:relative;width:3.2rem;height:3.2rem;flex:none}
 .av img{width:100%;height:100%;border-radius:50%;object-fit:cover;background:var(--line);display:block}
@@ -64,7 +61,6 @@ footer.bar{border-top:1px solid var(--line);background:var(--surface)}
 .act-art{position:relative;width:2.2rem;height:2.2rem;flex:none;border-radius:.5rem;background:var(--line);display:grid;place-items:center;overflow:hidden;font-weight:800}
 .act-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 
-/* sections */
 section{scroll-margin-top:4.5rem;padding:3rem 0}
 .sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;flex-wrap:wrap;padding-bottom:.9rem;border-bottom:1px solid var(--line);margin-bottom:2rem}
 .sec-head h2{font-size:2rem;font-weight:800;letter-spacing:-.02em;line-height:1.1}
@@ -96,6 +92,7 @@ section{scroll-margin-top:4.5rem;padding:3rem 0}
 .contact .links{justify-content:center}
 main{flex:1}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
 </style>
 </head>
 <body>
@@ -128,16 +125,12 @@ main{flex:1}
 <footer class="bar"><div class="bar-inner"><span id="barText"></span><nav id="barLinks" aria-label="Footer"></nav></div></footer>
 
 <script>
-/* =====================================================================
-   EDIT THIS BLOCK. Everything on the page comes from here.
-   Leave a section empty ([]) and it disappears, along with its nav link.
-   ===================================================================== */
+
 const CONFIG = {
-  // Your Discord user ID (Developer Mode > right-click yourself > Copy User ID).
-  // Live status needs you to be in the Lanyard server: https://discord.gg/lanyard
+
   discordId: "1452672376478240918",
   refreshSeconds: 30,
-  theme: "blue",   // blue, purple, green, rose, amber, light, or "" for the default
+  theme: "blue",   
 
   name: "Niels",
   badge: "Available for commissions & roles",   // "" to hide
@@ -183,7 +176,6 @@ const CONFIG = {
   bar: { text: "© {year} Niels K.", links: [{ label: "Back to top", url: "#top" }] }
 };
 
-/* ---------------------- no need to edit below ---------------------- */
 const $ = id => document.getElementById(id);
 const esc = s => { const d = document.createElement("div"); d.textContent = s ?? ""; return d.innerHTML; };
 const a = (l, cls) => `<a class="${cls}" href="${esc(l.url)}"${l.url.startsWith("#") ? "" : ' target="_blank" rel="noopener"'}>${esc(l.label)}</a>`;
@@ -234,7 +226,6 @@ function renderStatic(){
   $("barLinks").innerHTML = c.bar.links.map(l => `<a href="${esc(l.url)}">${esc(l.label)}</a>`).join("");
 }
 
-/* ---- live Discord presence (Lanyard) ---- */
 const STATUS = { online: "Online", idle: "Idle", dnd: "Do not disturb", offline: "Offline" };
 const LABEL = { 0: "Playing", 1: "Streaming", 3: "Watching", 5: "Competing in" };
 const iconCache = {}; let timerStart = null;
