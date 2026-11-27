@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your Name</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ---------- THEME: change these to restyle everything ---------- */
+:root{
+  --bg:#242446b2; --surface:#23233dd8; --line:#1010479a;
+  --text:#f4f4f5; --muted:#9a9aa3; --accent:#fff; --on-accent:#111;
+  --online:#3ba55d; --idle:#faa61a; --dnd:#ed4245; --offline:#747f8d;
+  --sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+:root[data-theme="blue"]  {--bg:#0b1220;--surface:#111b2e;--line:#22314d;--text:#eaf1ff;--muted:#8fa3c4;--accent:#4f8cff;--on-accent:#fff}
+:root[data-theme="purple"]{--bg:#130f1f;--surface:#1c1730;--line:#33294f;--text:#f0ebff;--muted:#a399c7;--accent:#9d8cff;--on-accent:#fff}
+:root[data-theme="green"] {--bg:#0c1511;--surface:#122019;--line:#1f3a2d;--text:#e8f7ee;--muted:#8fb5a0;--accent:#34d399;--on-accent:#052e1c}
+:root[data-theme="rose"]  {--bg:#180f14;--surface:#221319;--line:#40202c;--text:#ffeef3;--muted:#c79aa9;--accent:#fb7185;--on-accent:#2a0a12}
+:root[data-theme="amber"] {--bg:#15110a;--surface:#201a0f;--line:#3d311a;--text:#fff6e5;--muted:#c4ae85;--accent:#fbbf24;--on-accent:#271a00}
+:root[data-theme="light"] {--bg:#f5f6fa;--surface:#ffffff;--line:#dcdfe8;--text:#14161f;--muted:#5d6377;--accent:#14161f;--on-accent:#ffffff}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);background-image:radial-gradient(var(--line) 1px,transparent 1px);background-size:24px 24px;color:var(--text);font:400 1rem/1.6 var(--sans);min-height:100vh;display:flex;flex-direction:column}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.container{max-width:68rem;margin:0 auto;padding:0 1.25rem;width:100%}
+.mono{font-family:var(--mono)}
+
+/* bars */
+.bar{background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);color:var(--muted);font-size:.9rem}
+.bar-inner{padding:1rem 2rem;display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;justify-content:space-between;align-items:center}
+.bar nav{display:flex;gap:1.5rem;flex-wrap:wrap}
+.bar a:hover{color:var(--text)}
+header.bar{position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line)}
+header .brand{color:var(--text);font-weight:600}
+footer.bar{border-top:1px solid var(--line);background:var(--surface)}
+
+/* hero */
+.hero{text-align:center;padding:5rem 0 3rem;display:flex;flex-direction:column;align-items:center;gap:1.25rem}
+.badge{display:inline-flex;align-items:center;gap:.6rem;padding:.4rem .9rem;border-radius:2rem;background:var(--surface);border:1px solid var(--line);font:500 .8rem var(--mono)}
+.d{width:.6rem;height:.6rem;border-radius:50%;background:var(--accent);display:inline-block}
+.hero h1{font-size:clamp(2.6rem,7vw,4.2rem);font-weight:800;letter-spacing:-.03em;line-height:1.05}
+.hero .tag{font-size:1.25rem;color:var(--muted);max-width:40rem}
+.hero .intro{color:var(--muted);max-width:36rem;opacity:.85}
+.actions{display:flex;gap:.8rem;flex-wrap:wrap;justify-content:center;margin-top:.5rem}
+.btn{display:inline-block;padding:.65rem 1.3rem;border-radius:.6rem;background:var(--surface);border:1px solid var(--line);font-weight:600;font-size:.95rem}
+.btn:hover{border-color:var(--muted)}
+.btn.primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.btn.sm{padding:.3rem .7rem;font:500 .8rem var(--mono);border-radius:.4rem;background:var(--bg)}
+
+/* live discord card */
+.live{margin-top:1rem;display:flex;gap:.9rem;align-items:center;text-align:left;padding:.8rem 1.1rem;border-radius:1rem;background:var(--surface);border:1px solid var(--line);max-width:100%}
+.av{position:relative;width:3.2rem;height:3.2rem;flex:none}
+.av img{width:100%;height:100%;border-radius:50%;object-fit:cover;background:var(--line);display:block}
+.av i{position:absolute;right:-.1rem;bottom:-.1rem;width:1rem;height:1rem;border-radius:50%;background:var(--offline);border:3px solid var(--surface)}
+.av i[data-s=online]{background:var(--online)}.av i[data-s=idle]{background:var(--idle)}.av i[data-s=dnd]{background:var(--dnd)}
+.live b{display:block;font-weight:600;line-height:1.3}
+.live small{display:block;color:var(--muted);font-size:.85rem;line-height:1.35;overflow-wrap:anywhere}
+.act{display:flex;gap:.6rem;align-items:center;margin-top:.5rem;padding-top:.5rem;border-top:1px solid var(--line)}
+.act[hidden]{display:none}
+.act-art{position:relative;width:2.2rem;height:2.2rem;flex:none;border-radius:.5rem;background:var(--line);display:grid;place-items:center;overflow:hidden;font-weight:800}
+.act-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+/* sections */
+section{scroll-margin-top:4.5rem;padding:3rem 0}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;flex-wrap:wrap;padding-bottom:.9rem;border-bottom:1px solid var(--line);margin-bottom:2rem}
+.sec-head h2{font-size:2rem;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.sec-head span{font:400 .8rem var(--mono);color:var(--muted)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:1rem;padding:1.5rem}
+.card p{color:var(--muted);font-size:.95rem}
+.grid2{display:grid;gap:1.25rem;grid-template-columns:repeat(2,1fr)}
+.grid3{display:grid;gap:1.25rem;grid-template-columns:repeat(3,1fr)}
+@media (max-width:60rem){.grid3{grid-template-columns:1fr}}
+@media (max-width:48rem){.grid2{grid-template-columns:1fr}}
+.stack{display:grid;gap:1.25rem;align-content:start}
+.colhead{display:flex;align-items:center;gap:.6rem;font:500 .85rem var(--mono);text-transform:uppercase;letter-spacing:.06em;margin-bottom:1.25rem}
+.colhead .d.off{background:var(--offline)}
+.count{margin-left:auto;padding:0 .5rem;border:1px solid var(--line);border-radius:.3rem;color:var(--muted);background:var(--surface)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:.8rem;flex-wrap:wrap}
+.card h3{font-size:1.15rem;font-weight:600}
+.pill{padding:.2rem .7rem;border-radius:.4rem;border:1px solid var(--line);font:500 .8rem var(--mono);color:var(--muted)}
+.pill.on{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.role{font:400 .85rem var(--mono);margin:.6rem 0}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.chips span{padding:.25rem .7rem;border-radius:.4rem;border:1px solid var(--line);background:var(--bg);font:400 .8rem var(--mono)}
+.card .sub{font:400 .8rem var(--mono);color:var(--muted)}
+.proj h3{font-size:1.4rem;margin:1rem 0 .4rem}
+.proj .type{padding:.2rem .6rem;border-radius:.4rem;border:1px solid var(--line);font:400 .8rem var(--mono);color:var(--muted)}
+.proj .chips{border-top:1px solid var(--line);padding-top:1rem;margin-top:1.25rem}
+.links{display:flex;gap:.5rem;flex-wrap:wrap}
+.contact{text-align:center;padding:2.5rem 1.5rem}
+.contact p{max-width:36rem;margin:0 auto 1.25rem}
+.contact .links{justify-content:center}
+main{flex:1}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="bar"><div class="bar-inner"><a class="brand" href="#top" id="brand"></a><nav id="nav" aria-label="Sections"></nav></div></header>
+
+<main id="top">
+  <div class="container">
+    <div class="hero">
+      <span class="badge"><i class="d" id="badgeDot"></i><span id="badge"></span></span>
+      <h1 id="h1"></h1>
+      <p class="tag" id="tagline"></p>
+      <p class="intro" id="intro"></p>
+      <div class="actions" id="actions"></div>
+      <div class="live" aria-label="Discord status">
+        <div class="av"><img id="avatar" alt="" src=""><i id="dot" data-s="offline"></i></div>
+        <div>
+          <b id="handle">Discord</b>
+          <small id="statusText">Loading status…</small>
+          <div class="act" id="act" hidden>
+            <div class="act-art"><span id="actFb"></span><img id="actImg" alt="" src=""></div>
+            <div><b id="actTitle"></b><small id="actLine"></small></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="sections"></div>
+  </div>
+</main>
+
+<footer class="bar"><div class="bar-inner"><span id="barText"></span><nav id="barLinks" aria-label="Footer"></nav></div></footer>
+
+<script>
+/* =====================================================================
+   EDIT THIS BLOCK. Everything on the page comes from here.
+   Leave a section empty ([]) and it disappears, along with its nav link.
+   ===================================================================== */
+const CONFIG = {
+  // Your Discord user ID (Developer Mode > right-click yourself > Copy User ID).
+  // Live status needs you to be in the Lanyard server: https://discord.gg/lanyard
+  discordId: "1452672376478240918",
+  refreshSeconds: 30,
+  theme: "blue",   // blue, purple, green, rose, amber, light, or "" for the default
+
+  name: "Niels",
+  badge: "Available for commissions & roles",   // "" to hide
+  tagline: "Professional Discord (Bot/server) & Minecraft developer", 
+  intro: "I am a professional Discord and Minecraft developer, with years of experience in creating and managing servers, bots, and plugins. I also build websites and discord to web integrations.",
+  heroButtons: [
+    { label: "View experience", url: "#experience", primary: true },
+    { label: "Contact me",      url: "#contact" }
+  ],
+
+  experience: {
+    current: [
+      { title: "Jcrimzy Events", role: "Lead Developer", period: "March 2026 – Present", desc: "What was first LiquidMC, is now Jcrimzy Events. I am the Lead Developer there, i manage the Discord bot and minecraft server." },
+      { title: "SpearMace SMP", role: "Developer", period: "November 2026 – Present", desc: "Currently a SpearMace SMP, Has gone through several rebrands." },
+      { title: "Discord staffing", role: "Moderator, Admin, Manager, Staff manager etc.", period: "November 2025 - Present", desc: "I currently hold multiple staff positions in multiple discord servers, ranging from 10 to 1400 members"}
+    ],
+    past: [
+      { title: "Obsidian Advertising", role: "Moderation Team Leader", period: "September 2026 – November 2026", desc: "I led the moderation team for Obsidian Advertising, an advertising server with over 9000 members." },
+    ]
+  },
+
+  skills: [
+    { title: "Discord", subtitle: "All discord related skills", items: ["Discord.js", "Server Management", "Server Development", "Server moderation"] },
+    { title: "Minecraft", subtitle: "Minecraft servers, plugins etc.", items: ["Server Management", "Plugin Management", "Texture Packs"] },
+    { title: "Web Development", subtitle: "Creating websites and web applications", items: ["HTML", "CSS", "JavaScript"] }
+  ],
+
+  projects: [
+    { type: "Game", title: "Openfront.io | Contributor", desc: "Online browser-based RTS game",
+      links: [{ label: "GitHub repo ↗", url: "https://github.com/openfrontio/OpenFrontIO/" }, { label: "Game ↗", url: "https://openfront.io/" }], tags: ["Collaboration", "Large-scale projects"] },
+    { type: "Discord Bot", title: "Jcrimzy Events Discord Bot", desc: "A Discord bot for managing Jcrimzy Events",
+      links: [{ label: "Discord server ↗", url: "https://discord.gg/jcrimzy" }], tags: ["Discord.js", "Discord bot"] }
+  ],
+
+  contact: {
+    text: "Have a project in mind? The best way to reach me is Discord, or use any link below. Don't just say hello, because that will probably get ignored. Explain that you have an idea and what you want so i can start if i think i want to work on it.",
+    links: [
+      { label: "Discord", url: "https://discord.com/users/1452672376478240918" },
+      { label: "GitHub",  url: "https://github.com/niels-600" }
+    ]
+  },
+
+  bar: { text: "© {year} Niels K.", links: [{ label: "Back to top", url: "#top" }] }
+};
+
+/* ---------------------- no need to edit below ---------------------- */
+const $ = id => document.getElementById(id);
+const esc = s => { const d = document.createElement("div"); d.textContent = s ?? ""; return d.innerHTML; };
+const a = (l, cls) => `<a class="${cls}" href="${esc(l.url)}"${l.url.startsWith("#") ? "" : ' target="_blank" rel="noopener"'}>${esc(l.label)}</a>`;
+const chips = arr => `<div class="chips">${(arr || []).map(t => `<span>${esc(t)}</span>`).join("")}</div>`;
+
+function expCard(p, cur){
+  return `<article class="card"><div class="row"><h3>${esc(p.title)}</h3><span class="pill${cur ? " on" : ""}">${esc(p.period)}</span></div>
+    <div class="role">&gt; ${esc(p.role)}</div><p>${esc(p.desc)}</p></article>`;
+}
+function expCol(label, list, cur){
+  return `<div><div class="colhead"><i class="d${cur ? "" : " off"}"></i>${label}<span class="count">${list.length}</span></div>
+    <div class="stack">${list.map(p => expCard(p, cur)).join("")}</div></div>`;
+}
+document.documentElement.dataset.theme = CONFIG.theme || "";
+function renderStatic(){
+  const c = CONFIG;
+  document.title = c.name;
+  $("brand").textContent = c.name;
+  $("h1").textContent = "Hi, I’m " + c.name;
+  $("tagline").textContent = c.tagline;
+  $("intro").textContent = c.intro;
+  $("badge").textContent = c.badge;
+  if (!c.badge) document.querySelector(".badge").hidden = true;
+  $("actions").innerHTML = c.heroButtons.map(b => a(b, "btn" + (b.primary ? " primary" : ""))).join("");
+
+  const secs = [];
+  const head = (id, title, sub) => `<section id="${id}"><div class="sec-head"><h2>${title}</h2><span>${esc(sub)}</span></div>`;
+  const cur = c.experience.current || [], past = c.experience.past || [];
+  if (cur.length || past.length)
+    secs.push(["experience", "Experience", head("experience", "Experience & positions", "Projects, servers & teams") +
+      `<div class="grid2">${expCol("Current positions", cur, true)}${expCol("Past positions", past, false)}</div></section>`]);
+  if (c.skills.length)
+    secs.push(["skills", "Skills", head("skills", "Technical skills", "Tools, languages & frameworks") +
+      `<div class="grid3">${c.skills.map(s => `<article class="card"><div class="row"><h3>${esc(s.title)}</h3><span class="sub">${s.items.length}</span></div>
+        <div class="sub">${esc(s.subtitle)}</div>${chips(s.items)}</article>`).join("")}</div></section>`]);
+  if (c.projects.length)
+    secs.push(["projects", "Projects", head("projects", "Featured projects", "Things I’ve built") +
+      `<div class="grid2">${c.projects.map(p => `<article class="card proj"><div class="row"><span class="type">${esc(p.type)}</span>
+        <div class="links">${(p.links || []).map(l => a(l, "btn sm")).join("")}</div></div>
+        <h3>${esc(p.title)}</h3><p>${esc(p.desc)}</p>${chips((p.tags || []).map(t => "#" + t))}</article>`).join("")}</div></section>`]);
+  if (c.contact)
+    secs.push(["contact", "Contact", head("contact", "Contact", "Let’s talk") +
+      `<div class="card contact"><p>${esc(c.contact.text)}</p><div class="links">${c.contact.links.map(l => a(l, "btn")).join("")}</div></div></section>`]);
+
+  $("sections").innerHTML = secs.map(s => s[2]).join("");
+  $("nav").innerHTML = secs.map(s => `<a href="#${s[0]}">${s[1]}</a>`).join("");
+  $("barText").textContent = c.bar.text.replace("{year}", new Date().getFullYear());
+  $("barLinks").innerHTML = c.bar.links.map(l => `<a href="${esc(l.url)}">${esc(l.label)}</a>`).join("");
+}
+
+/* ---- live Discord presence (Lanyard) ---- */
+const STATUS = { online: "Online", idle: "Idle", dnd: "Do not disturb", offline: "Offline" };
+const LABEL = { 0: "Playing", 1: "Streaming", 3: "Watching", 5: "Competing in" };
+const iconCache = {}; let timerStart = null;
+
+async function appIcon(id){
+  if (!id) return "";
+  if (iconCache[id] !== undefined) return iconCache[id];
+  try{
+    const a = await (await fetch(`https://discord.com/api/v10/applications/${id}/rpc`)).json();
+    iconCache[id] = a.icon ? `https://cdn.discordapp.com/app-icons/${id}/${a.icon}.png?size=128` : "";
+  }catch(e){ iconCache[id] = ""; }
+  return iconCache[id];
+}
+function assetUrl(act){
+  const i = act.assets && act.assets.large_image;
+  if (!i) return "";
+  if (i.startsWith("mp:external/")) return "https://media.discordapp.net/external/" + i.slice(12);
+  if (i.startsWith("mp:")) return "";
+  return act.application_id ? `https://cdn.discordapp.com/app-assets/${act.application_id}/${i}.png` : "";
+}
+function elapsed(){
+  if (!timerStart) return "";
+  const s = Math.floor((Date.now() - timerStart) / 1000), h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60);
+  return (h ? `${h}h ${m}m` : `${m}m`) + " elapsed";
+}
+function lineText(act){ return [act.details, act.state, elapsed()].filter(Boolean).join(" · ") || (LABEL[act.type] || "Playing"); }
+
+async function renderPresence(d){
+  const u = d.discord_user, s = d.discord_status || "offline";
+  $("avatar").src = u.avatar
+    ? `https://cdn.discordapp.com/avatars/${u.id}/${u.avatar}.${u.avatar.startsWith("a_") ? "gif" : "png"}?size=256`
+    : `https://cdn.discordapp.com/embed/avatars/${Number(BigInt(u.id) >> 22n) % 6}.png`;
+  $("handle").textContent = "@" + u.username;
+  $("dot").dataset.s = s;
+  $("badgeDot").style.background = `var(--${s})`;
+  const custom = (d.activities || []).find(x => x.type === 4);
+  $("statusText").textContent = (custom && custom.state) || STATUS[s];
+
+  const act = (d.activities || []).find(x => x.type !== 2 && x.type !== 4);
+  if (!act){ $("act").hidden = true; timerStart = null; return; }
+  timerStart = (act.timestamps && act.timestamps.start) || null;
+  $("actTitle").textContent = (LABEL[act.type] || "Playing") + " " + act.name;
+  $("actLine").textContent = lineText(act);
+  $("actFb").textContent = act.name.charAt(0);
+  $("act").hidden = false;
+  const img = $("actImg"); img.style.display = "none";
+  const url = assetUrl(act) || await appIcon(act.application_id);
+  if (url){ img.onload = () => img.style.display = ""; img.onerror = () => img.style.display = "none"; img.src = url; }
+}
+
+async function refresh(){
+  try{
+    const j = await (await fetch(`https://api.lanyard.rest/v1/users/${CONFIG.discordId}`)).json();
+    if (!j.success) throw new Error(j.error && j.error.message);
+    await renderPresence(j.data);
+  }catch(e){
+    console.error("Lanyard error:", e);
+    $("statusText").textContent = "Status unavailable: " + (e.message || e);
+  }
+}
+
+renderStatic();
+refresh();
+setInterval(refresh, CONFIG.refreshSeconds * 1000);
+</script>
+</body>
+</html>
