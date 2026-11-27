@@ -173,7 +173,7 @@ const CONFIG = {
     ]
   },
 
-  bar: { text: "© {year} Niels K.", links: [{ label: "Back to top", url: "#top" }] }
+  bar: { text: "© {year} Niels-600. All rights reserved.", links: [{ label: "Back to top", url: "#top" }] }
 };
 
 const $ = id => document.getElementById(id);
@@ -226,7 +226,7 @@ function renderStatic(){
   $("barLinks").innerHTML = c.bar.links.map(l => `<a href="${esc(l.url)}">${esc(l.label)}</a>`).join("");
 }
 
-const STATUS = { online: "Online", idle: "Idle", dnd: "Do not disturb", offline: "Offline" };
+  const STATUS = { online: "Online", idle: "Idle", dnd: "Do not disturb", offline: "Offline" };
 const LABEL = { 0: "Playing", 1: "Streaming", 3: "Watching", 5: "Competing in" };
 const iconCache = {}; let timerStart = null;
 
