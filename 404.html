@@ -102,14 +102,14 @@ main{flex:1}
 </style>
 </head>
 <body>
-<header class="bar"><div class="bar-inner"><a class="brand" href="/" id="brand"></a><nav></nav></div></header>
+<header class="bar"><div class="bar-inner"><a class="brand" href="/portfolio/" id="brand"></a><nav></nav></div></header>
 
 <main>
   <div class="container">
     <div class="hero">
       <h1>404</h1>
-      <p class="tag">Hi! You have landed on my 404 page. This means you either tried to go to a place that does not exist or one of the links i made is broken. Either way, if something should be here please click "back to home" and contact me so i can look into it!</p>
-      <div class="actions"><a class="btn primary" href="/portfolio">Back home</a></div>
+      <p class="tag">Hi! You have landed on my 404 page. This means you either tried to go to a place that does not exist or one of the links i made is broken. Either way, if something should be here please click "back home" and contact me so i can look into it!</p>
+      <div class="actions"><a class="btn primary" href="/portfolio/">Back home</a></div>
     </div>
   </div>
 </main>
@@ -120,7 +120,7 @@ main{flex:1}
 const CONFIG = {
   name: "Your Name",
   theme: "blue",
-  bar: { text: "© {year} Your Name", links: [{ label: "Home", url: "/" }] }
+  bar: { text: "© {year} Your Name", links: [{ label: "Home", url: "/portfolio/" }] }
 };
 document.documentElement.dataset.theme = CONFIG.theme || "";
 document.title = "404 | " + CONFIG.name;
